@@ -1,4 +1,4 @@
-"""Convergence history of the conventional inversions (R2.7, R4.4).
+"""Convergence history of the conventional inversions (Supplementary Section S17).
 Reads analysis/c1/<run>/c1_per_sample.json written by scripts/analysis/c1_conventional.py (hist = objective per
 function evaluation of the best start, first 20 samples). Plots median and interquartile range of the running
 minimum of the objective over the 20 samples, for each method, plus the objective of the DualTCN prediction."""
@@ -34,7 +34,7 @@ for ax, (run_old, run, title) in zip(axs, RUNS):
         stats[(run, m)] = (len(H), n, float(med[-1])); print(run, m, 'median evals to within 1% of final:', np.median(e1))
     dt = [r['DualTCN']['obj'] for r in res[:len(H)] if 'DualTCN' in r and r['DualTCN'].get('obj') is not None]
     if dt:
-        ax.axhline(np.median(dt), color='0.3', lw=1.0, ls=':', label='DualTCN')
+        ax.axhline(np.median(dt), color='0.3', lw=1.0, ls=':', label='DualTCN prediction (median)')
         stats[(run, 'DualTCN')] = (len(dt), 0, float(np.median(dt)))
     ax.set_xscale('log'); ax.set_yscale('log'); ax.set_title(title); ax.set_xlabel('Function evaluations')
 axs[0].set_ylabel(r'Objective $\Phi$ (best so far)')
